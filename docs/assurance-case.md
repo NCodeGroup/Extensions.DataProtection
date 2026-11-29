@@ -1,8 +1,8 @@
 # Assurance Case
 
-This page states NCode.Extensions.DataProtection's security requirements, the threats it considers, and why the design and the way it
-is built meet them. [architecture.md](architecture.md) describes the components; [README.md](../README.md) is the
-user-facing summary.
+This page states NCode.Extensions.DataProtection's security requirements, the threats it considers, and why the design
+and the way it is built meet them. [architecture.md](architecture.md) describes the components;
+[README.md](../README.md) is the user-facing summary.
 
 ## Security Requirements
 
@@ -14,8 +14,8 @@ user-facing summary.
   protector's `CryptographicException` and writes nothing to the caller's buffer.
 - **R4.** Before .NET 11, the span methods pin the plaintext copy they pass to the protector, and clear the plaintext an
   unprotect returns with `CryptographicOperations.ZeroMemory` once it is written to the caller's buffer.
-- **R5.** The registration methods use `TryAdd`, so an application's own `IDataProtectorFactory<T>` registration is never
-  replaced.
+- **R5.** The registration methods use `TryAdd`, so an application's own `IDataProtectorFactory<T>` registration is
+  never replaced.
 
 Users must not rely on it for anything else: the key ring, its storage and its protection at rest are the application's
 Data Protection configuration; the caller's buffer writer owns the plaintext it receives, and clears it itself; and
@@ -51,6 +51,7 @@ caller's.
 - CWE-226, Sensitive Information in Resource Not Removed Before Reuse: R4.
 - CWE-345, Insufficient Verification of Data Authenticity: R1 and R3.
 - CWE-668, Exposure of Resource to Wrong Sphere: R2.
+
 ## Evidence
 
 - **Tests:** `NCode.Extensions.DataProtection.Tests` covers the factory's purpose strings and the span fallbacks'
@@ -77,8 +78,8 @@ caller's.
   proposes the updates. Central package management keeps one version of each package
   ([ADR-0101](decisions/project-template/0101-central-package-management.md)).
 - **Release integrity:** packages are deterministic and source-linked
-  ([ADR-0130](decisions/project-template/0130-source-link-and-symbol-packages.md)). The `publish` job of the project's own
-  workflow, `.github/workflows/main.yml`, pushes them to nuget.org from a published GitHub release, with an API key
+  ([ADR-0130](decisions/project-template/0130-source-link-and-symbol-packages.md)). The `publish` job of the project's
+  own workflow, `.github/workflows/main.yml`, pushes them to nuget.org from a published GitHub release, with an API key
   stored as a repository secret. [SECURITY.md](../SECURITY.md#verify-a-package) says how to verify a package.
 - **Response:** [SECURITY.md](../SECURITY.md) defines private reporting, coordinated disclosure and credit.
 

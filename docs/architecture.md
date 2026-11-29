@@ -1,7 +1,7 @@
 # Architecture
 
-How NCode.Extensions.DataProtection is built. [assurance-case.md](assurance-case.md) explains why the design meets its security
-requirements.
+How NCode.Extensions.DataProtection is built. [assurance-case.md](assurance-case.md) explains why the design meets its
+security requirements.
 
 ## Components
 
