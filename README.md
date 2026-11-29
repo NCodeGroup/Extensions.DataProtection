@@ -1,7 +1,25 @@
-[![ci](https://github.com/NCodeGroup/Extensions.DataProtection/actions/workflows/main.yml/badge.svg)](https://github.com/NCodeGroup/Extensions.DataProtection/actions)
-[![Nuget](https://img.shields.io/nuget/v/NCode.Extensions.DataProtection.svg)](https://www.nuget.org/packages/NCode.Extensions.DataProtection/)
+<!-- template:readme-header -->
+<p align="center">
+  <img src="NCodeGroup.png" alt="NCode Group" width="96" height="96">
+</p>
 
-# NCode.Extensions.DataProtection
+<h1 align="center">NCode.Extensions.DataProtection</h1>
+
+<p align="center">
+  Extensions and utilities for ASP.NET Core Data Protection, including a type-safe IDataProtector factory and high-performance span-based protection operations.
+</p>
+
+<p align="center">
+  <a href="https://www.nuget.org/packages/NCode.Extensions.DataProtection/"><img alt="NuGet version" src="https://img.shields.io/nuget/v/NCode.Extensions.DataProtection?logo=nuget"></a>
+  <a href="https://www.nuget.org/packages/NCode.Extensions.DataProtection/"><img alt="NuGet downloads" src="https://img.shields.io/nuget/dt/NCode.Extensions.DataProtection?logo=nuget"></a>
+  <a href="https://github.com/NCodeGroup/Extensions.DataProtection/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI" src="https://github.com/NCodeGroup/Extensions.DataProtection/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://www.nuget.org/packages/NCode.Extensions.DataProtection#supportedframeworks-body-tab"><img alt="Target framework" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FExtensions.DataProtection%2Fmain%2FNCode.Extensions.DataProtection%2FNCode.Extensions.DataProtection.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4"></a>
+  <a href="LICENSE.txt"><img alt="License" src="https://img.shields.io/github/license/NCodeGroup/Extensions.DataProtection"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/NCodeGroup/Extensions.DataProtection"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/NCodeGroup/Extensions.DataProtection/badge"></a>
+</p>
+<!-- /template:readme-header -->
+
+Issues and discussion are welcome, and code is by invitation while the design settles, as [CONTRIBUTING.md](CONTRIBUTING.md) says.
 
 A .NET library that provides extensions and utilities for ASP.NET Core Data Protection, including a type-safe factory pattern for creating `IDataProtector` instances and high-performance span-based protection operations.
 
@@ -26,13 +44,15 @@ A .NET library that provides extensions and utilities for ASP.NET Core Data Prot
 
 ## Installation
 
+Add the package to a project:
+
 ```shell
 dotnet add package NCode.Extensions.DataProtection
 ```
 
-## Usage
+## Quick start
 
-### Basic Setup
+Configure Data Protection and register the factory:
 
 ```csharp
 // Configure Data Protection (your responsibility to set up the keyring)
@@ -44,7 +64,7 @@ services.AddDataProtection()
 services.AddDataProtectorFactory();
 ```
 
-### Using the Factory
+Then take an `IDataProtectorFactory<T>` where a component needs a protector of its own:
 
 ```csharp
 public class MyService
@@ -61,6 +81,8 @@ public class MyService
 }
 ```
 
+## Usage
+
 ### Using Span Extensions
 
 ```csharp
@@ -76,14 +98,14 @@ var unprotectWriter = new ArrayBufferWriter<byte>();
 protector.UnprotectSpan(writer.WrittenSpan, ref unprotectWriter);
 ```
 
-## Requirements
+### Requirements
 
 - .NET 8.0, .NET 9.0, or .NET 10.0+
 - Microsoft.AspNetCore.DataProtection
 
-## Known Limitations
+### Known Limitations
 
-### UnprotectSpan Memory Pinning (Pre-.NET 11.0)
+#### UnprotectSpan Memory Pinning (Pre-.NET 11.0)
 
 > ⚠️ **Security Notice**: On frameworks prior to .NET 11.0, `UnprotectSpan` cannot guarantee that sensitive plaintext data won't be copied by the garbage collector before memory pinning is applied.
 
@@ -100,18 +122,23 @@ While the likelihood of this occurring is extremely low in practice, application
 
 **On .NET 11.0+**, the native `ISpanDataProtector` interface is used when available, which eliminates this limitation entirely.
 
+## Release Notes
+
+* v1.0.0 - Initial release
+* v1.0.1 - Fix xmldoc
+
 ## Project
 
+- [Issues](https://github.com/NCodeGroup/Extensions.DataProtection/issues): report a bug or ask for a feature.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability privately.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) and [ROADMAP.md](ROADMAP.md): how we work together, who decides, and where the project is going.
+- [docs/architecture.md](docs/architecture.md) and [docs/assurance-case.md](docs/assurance-case.md): how the project is built, and why it meets its security requirements.
 - [docs/decisions/](docs/decisions/README.md): the decisions behind the design, the project's and the template's.
+- [docs/replies.md](docs/replies.md): the replies the maintainers post to people outside the project.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release, in the Keep a Changelog format.
 - [LICENSE.txt](LICENSE.txt): the license.
 
 ## License
 
 Licensed under the Apache License, Version 2.0. See [LICENSE.txt](LICENSE.txt) for details.
-
-## Release Notes
-* v1.0.0 - Initial release
-* v1.0.1 - Fix xmldoc
