@@ -5,8 +5,11 @@
   <Import Project="$(MSBuildThisFileDirectory)build/ProjectTemplate.props" />
 
   <PropertyGroup>
-
-    <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(MSBuildProjectName).xml</DocumentationFile>
-
+    <!-- The library still targets net8.0, past its end of support, and net9.0, a Standard Term Support release, which
+         the template's ADR-0155 check fails; issue #32 decides their removal, a breaking change. -->
+    <ProjectTemplateLtsCheck>false</ProjectTemplateLtsCheck>
+    <!-- Each pack is validated against the last published package (the template's ADR-0147).
+         build/Update-Baseline.ps1 raises it once nuget.org lists a release. -->
+    <PackageValidationBaselineVersion>1.0.1</PackageValidationBaselineVersion>
   </PropertyGroup>
 </Project>
