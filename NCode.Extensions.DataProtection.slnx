@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="NCode.Extensions.DataProtection.Tests/NCode.Extensions.DataProtection.Tests.csproj" />
+  <Project Path="NCode.Extensions.DataProtection/NCode.Extensions.DataProtection.csproj" />
+</Solution>
