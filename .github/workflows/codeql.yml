@@ -72,7 +72,8 @@ jobs:
           if (@($files -match '\.(c|cc|cpp|cxx)$').Count) { $languages.Add('c-cpp') }
           if (@($files -match '\.(cs|csx|cshtml|razor)$').Count) { $languages.Add('csharp') }
           if (@($files -match '\.java$').Count) { $languages.Add('java-kotlin') }
-          # Scripts in a dot-folder, such as .template/check-markdown.mjs, are tooling CodeQL never extracts (NCodeGroup/project-template#671).
+          # Scripts in a dot-folder, such as .template/check-markdown.mjs, are tooling CodeQL never extracts
+          # (NCodeGroup/project-template#671).
           $scripts = @($files -match '\.(js|jsx|mjs|cjs|ts|tsx|mts|cts)$' -notmatch '(^|/)\.[^/]+/')
           if ($scripts.Count) { $languages.Add('javascript-typescript') }
           if (@($files -match '\.py$').Count) { $languages.Add('python') }
