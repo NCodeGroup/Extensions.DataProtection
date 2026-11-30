@@ -1,4 +1,8 @@
+<!-- template:package-header -->
 # NCode.Extensions.DataProtection
+
+[![CI](https://github.com/NCodeGroup/Extensions.DataProtection/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NCodeGroup/Extensions.DataProtection/actions/workflows/ci.yml?query=branch%3Amain) [![Target framework](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FExtensions.DataProtection%2Fmain%2FNCode.Extensions.DataProtection%2FNCode.Extensions.DataProtection.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4)](https://www.nuget.org/packages/NCode.Extensions.DataProtection#supportedframeworks-body-tab) [![License](https://img.shields.io/github/license/NCodeGroup/Extensions.DataProtection)](https://github.com/NCodeGroup/Extensions.DataProtection/blob/main/LICENSE.txt)
+<!-- /template:package-header -->
 
 A .NET library that provides extensions and utilities for ASP.NET Core Data Protection, including a type-safe factory pattern for creating `IDataProtector` instances and high-performance span-based protection operations.
 
