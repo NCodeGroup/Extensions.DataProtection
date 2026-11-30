@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated the project to project-template v0.153.0: a dev container (`.devcontainer/`) opens a GitHub Codespace or VS Code with PowerShell 7 and the .NET SDK; CI checks every relative Markdown link and fails a pull request that adds a vulnerable dependency; a weekly merge-gate check runs; the package readme opens with the template's header block and `README.md`'s `## Project` list with the template's block; `AGENTS.md`'s Landing section names `merge: person`; and CodeQL leaves the template's `.template/` scripts out of its JavaScript analysis.
 - Package versions come from `version.json` through Nerdbank.GitVersioning, and each pack is validated against the published 1.0.1 package ([#25](https://github.com/NCodeGroup/Extensions.DataProtection/issues/25)).
 - The package has its own readme, and its description and tags reach nuget.org again ([#25](https://github.com/NCodeGroup/Extensions.DataProtection/issues/25)).
+- The NCode Review workflow drops ADR-0009's cooldown exception comment on its v1.7.0 pin, which has aged past the three-day cooldown; the pin is unchanged ([#31](https://github.com/NCodeGroup/Extensions.DataProtection/issues/31)).
 
 ## [1.0.1] - 2026-01-22
 
