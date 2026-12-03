@@ -1,0 +1,3 @@
+### Changed
+
+- Updated the project to project-template v0.166.0: `.template/Publish-Release.ps1 -Notes <version> -OutFile <file>` writes a version's release notes from the changelog and the entry files in `changelog.d/`, for a release made by hand; under `release: none`, `-Fold` also writes each entry file no release published into the changelog's `## [Unreleased]`, as this update does for the v0.165.0 update's entry; `changelog.d/README.md` says how to make a release by hand; and the comments above the visibility step in `scorecard.yml`, `dependency-review.yml` and `tag-release.yml` name the template's `codeql.yml` for its languages job.
