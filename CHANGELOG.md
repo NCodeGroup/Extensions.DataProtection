@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Package versions come from `version.json` through Nerdbank.GitVersioning, and each pack is validated against the published 1.0.1 package ([#25](https://github.com/NCodeGroup/Extensions.DataProtection/issues/25)).
 - The package has its own readme, and its description and tags reach nuget.org again ([#25](https://github.com/NCodeGroup/Extensions.DataProtection/issues/25)).
 - The NCode Review workflow drops ADR-0009's cooldown exception comment on its v1.7.0 pin, which has aged past the three-day cooldown; the pin is unchanged ([#31](https://github.com/NCodeGroup/Extensions.DataProtection/issues/31)).
+- Updated the project to project-template v0.165.0: each plan writes its changelog entries to a file of its own in `changelog.d/`, which `.template/Publish-Release.ps1 -Fold` later writes into `CHANGELOG.md`, so plans that run at the same time don't conflict on the changelog; `AGENTS.md`'s Landing section says that a workflow whose `push` trigger takes a merge commit and that has no run on it two hours after the commit landed stops the line, as a failed run does; `.github/workflows/codeql.yml` skips its jobs in a merge queue, where the push run analyzes the same merge commit; and `tag-release.yml` fails, naming the exit code, when its lookup of the commit to tag fails.
 
 ## [1.0.1] - 2026-01-22
 
