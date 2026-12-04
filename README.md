@@ -19,7 +19,11 @@
 </p>
 <!-- /template:readme-header -->
 
-Issues and discussion are welcome, and code is by invitation while the design settles, as [CONTRIBUTING.md](CONTRIBUTING.md) says.
+> [!WARNING]
+> **This package is deprecated.** NCode.Extensions.DataProtection gets no further releases after 1.0.2, and its repository is archived ([ADR-1000](docs/decisions/1000-the-package-is-deprecated-for-aspnet-core-data-protections-own-apis.md)). Each of its capabilities has a replacement in ASP.NET Core Data Protection:
+>
+> - **Span-to-buffer protection** (`ProtectSpan`, `UnprotectSpan`): `ISpanDataProtector`, in ASP.NET Core Data Protection for .NET 11 and later. On earlier .NET, `IDataProtector.Protect(byte[])` and `IDataProtector.Unprotect(byte[])` read and write the same payloads.
+> - **A component's own protector** (`IDataProtectorFactory<T>`): `IDataProtectionProvider.CreateProtector` with an explicit, stable purpose string, or a keyed service that registers that protector. A purpose derived from a type's name changes when the type is renamed or moved, which makes the payloads it protected unreadable. To keep reading what `IDataProtectorFactory<T>` protected, pass the purpose it used, the full name of `T`, such as `"MyApp.MyService"`, as a string literal.
 
 A .NET library that provides extensions and utilities for ASP.NET Core Data Protection, including a type-safe factory pattern for creating `IDataProtector` instances and high-performance span-based protection operations.
 
@@ -126,6 +130,7 @@ While the likelihood of this occurring is extremely low in practice, application
 
 * v1.0.0 - Initial release
 * v1.0.1 - Fix xmldoc
+* v1.0.2 - Deprecated, with no change to the code; see the notice above
 
 ## Project
 
