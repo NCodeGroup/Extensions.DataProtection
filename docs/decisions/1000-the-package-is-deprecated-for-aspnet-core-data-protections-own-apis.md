@@ -21,8 +21,10 @@ search over NCodeGroup, read 2026-12-04).
 
 ## Decision
 
-The package is deprecated and the repository archived. 1.0.2 is the last release: unchanged code and target frameworks,
-with a deprecation notice opening `README.md`, the package readme and the package description.
+The package is deprecated and the repository archived,
+as [#46](https://github.com/NCodeGroup/Extensions.DataProtection/issues/46) tracks. 1.0.2 is the last release:
+unchanged code and target frameworks, with a deprecation notice opening `README.md`, the package readme and the package
+description.
 
 The replacements:
 
