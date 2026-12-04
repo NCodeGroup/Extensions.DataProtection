@@ -14,16 +14,10 @@ where the maintainers say whether it fits.
 
 [//]: # "Maintainers: list what the project plans to do in the next twelve months, one bullet each, linking its epic rather than listing its stories."
 
-- **Supply chain.** Keep external inputs pinned and current
-  ([ADR-0008](docs/decisions/project-template/0008-external-inputs-are-pinned-and-kept-current.md)),
-  and raise the OpenSSF Scorecard score where the repository controls it
-  ([ADR-0020](docs/decisions/project-template/0020-github-projects-are-scored-by-openssf-scorecard.md)).
-- **OpenSSF Best Practices.** Reach the silver level, which needs a second owner for continuity
-  ([GOVERNANCE.md](GOVERNANCE.md#continuity), [docs/best-practices-badge.md](docs/best-practices-badge.md)); issue
-  [#34](https://github.com/NCodeGroup/Extensions.DataProtection/issues/34) tracks it.
+- Nothing: the package is deprecated and its repository archived ([ADR-1000](docs/decisions/1000-the-package-is-deprecated-for-aspnet-core-data-protections-own-apis.md)). [README.md](README.md) names its replacements.
 
 ## Not Planned
 
 [//]: # "Maintainers: list what the project rules out, and why."
 
-- Nothing is ruled out yet.
+- Any release after 1.0.2, and any fix to any version ([ADR-1000](docs/decisions/1000-the-package-is-deprecated-for-aspnet-core-data-protections-own-apis.md)).

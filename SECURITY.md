@@ -22,12 +22,7 @@ Include:
 
 ## Supported Versions
 
-Fixes ship as a patch of the latest minor version of the current major version. Before 1.0.0, only the latest release gets fixes.
-
-| Version | Fixes |
-| --- | --- |
-| The latest minor of the current major, such as 2.3.x while 2.3 is the newest minor | Yes |
-| Every older version | No |
+The package is deprecated and its repository archived ([ADR-1000](docs/decisions/1000-the-package-is-deprecated-for-aspnet-core-data-protections-own-apis.md)): no version gets fixes, 1.0.2 included. Move to the replacements [README.md](README.md) names.
 
 ## Verify a Package
 
