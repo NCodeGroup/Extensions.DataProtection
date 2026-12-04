@@ -4,6 +4,11 @@
 [![CI](https://github.com/NCodeGroup/Extensions.DataProtection/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NCodeGroup/Extensions.DataProtection/actions/workflows/ci.yml?query=branch%3Amain) [![Target framework](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FExtensions.DataProtection%2Fmain%2FNCode.Extensions.DataProtection%2FNCode.Extensions.DataProtection.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4)](https://www.nuget.org/packages/NCode.Extensions.DataProtection#supportedframeworks-body-tab) [![License](https://img.shields.io/github/license/NCodeGroup/Extensions.DataProtection)](https://github.com/NCodeGroup/Extensions.DataProtection/blob/main/LICENSE.txt)
 <!-- /template:package-header -->
 
+> **This package is deprecated.** NCode.Extensions.DataProtection gets no further releases after 1.0.2, and its repository is archived ([ADR-1000](https://github.com/NCodeGroup/Extensions.DataProtection/blob/main/docs/decisions/1000-the-package-is-deprecated-for-aspnet-core-data-protections-own-apis.md)). Each of its capabilities has a replacement in ASP.NET Core Data Protection:
+>
+> - **Span-to-buffer protection** (`ProtectSpan`, `UnprotectSpan`): `ISpanDataProtector`, in ASP.NET Core Data Protection for .NET 11 and later. On earlier .NET, `IDataProtector.Protect(byte[])` and `IDataProtector.Unprotect(byte[])` read and write the same payloads.
+> - **A component's own protector** (`IDataProtectorFactory<T>`): `IDataProtectionProvider.CreateProtector` with an explicit, stable purpose string, or a keyed service that registers that protector. A purpose derived from a type's name changes when the type is renamed or moved, which makes the payloads it protected unreadable. To keep reading what `IDataProtectorFactory<T>` protected, pass the purpose it used, the full name of `T`, such as `"MyApp.MyService"`, as a string literal.
+
 A .NET library that provides extensions and utilities for ASP.NET Core Data Protection, including a type-safe factory pattern for creating `IDataProtector` instances and high-performance span-based protection operations.
 
 ## Features
