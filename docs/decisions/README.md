@@ -65,3 +65,4 @@ records are indexed in [project-template/](project-template/README.md).
 
 | ADR | Decision | Status |
 | --- | --- | --- |
+| [1000](1000-the-package-is-deprecated-for-aspnet-core-data-protections-own-apis.md) | NCode.Extensions.DataProtection is deprecated; ISpanDataProtector and CreateProtector with a stable purpose replace it | Accepted |
